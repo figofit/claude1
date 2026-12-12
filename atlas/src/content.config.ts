@@ -239,7 +239,10 @@ const ascents = defineCollection({
     days: z.number().positive().optional(), // pro vícedenní hřebenovky/přechody
     track: trackSchema().optional(),
     notes: z.string().optional(),
-    photos: z.array(z.string()).default([]),
+    photos: z.array(z.union([
+      z.string(),
+      z.object({ src: z.string(), caption: z.string().optional() }),
+    ])).default([]),
     // Nepovinné - jen když se společníci na tomto konkrétním výstupu liší od
     // trip.companions (např. sólo vrchol uprostřed jinak skupinové výpravy).
     companions: z.array(z.string()).default([]),

@@ -82,6 +82,25 @@ const companions = ascent.data.companions.length > 0 ? ascent.data.companions : 
       <p>{ascent.data.notes}</p>
     </section>
   )}
+
+  {ascent.data.photos.length > 0 && (
+    <section class="section container ascent-photos" aria-labelledby="ascent-photo-title">
+      <h2 id="ascent-photo-title">Fotky z výstupu</h2>
+      <div class="photo-grid">
+        {ascent.data.photos.map((entry, index) => {
+          const photo = typeof entry === 'string' ? { src: entry } : entry;
+          return (
+            <figure>
+              <a href={photo.src} aria-label={photo.caption ? `Otevřít fotku – ${photo.caption}` : `Otevřít fotku ${index + 1}`}>
+                <img src={photo.src} alt={photo.caption ?? ''} loading="lazy" decoding="async" />
+              </a>
+              {photo.caption && <figcaption>{photo.caption}</figcaption>}
+            </figure>
+          );
+        })}
+      </div>
+    </section>
+  )}
 </Layout>
 
 <style>
@@ -128,5 +147,37 @@ const companions = ascent.data.companions.length > 0 ? ascent.data.companions : 
 
   h2 {
     font-size: var(--text-2xl);
+  }
+
+  .ascent-photos h2 {
+    margin-bottom: var(--space-4);
+  }
+
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+    gap: var(--space-3);
+  }
+
+  .photo-grid figure {
+    margin: 0;
+  }
+
+  .photo-grid a {
+    display: block;
+    border-radius: var(--radius-md);
+  }
+
+  .photo-grid img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: inherit;
+  }
+
+  .photo-grid figcaption {
+    color: var(--text-muted);
+    margin-top: var(--space-2);
   }
 </style>

@@ -84,6 +84,10 @@ souborům). Fotky ulož třeba do `public/photos/<trip-id>/` a v datech odkazuj
 relativní cestou (`/photos/cerna-hora-2026/01.jpg`). Web fotky zobrazí jen
 tam, kde nějaké jsou - žádná sekce se nezobrazí prázdná.
 
+Fotka u výstupu může mít i popisek. Do `ascents.photos` přidej položku
+s poli `src` a `caption`. Pole `src` může obsahovat i celou veřejnou URL,
+třeba odkaz na už publikovanou fotku z blogu.
+
 ## Přehled polí (pro ruční editaci)
 
 Přesný a aktuální zdroj pravdy je vždycky `src/content.config.ts` - tohle je
