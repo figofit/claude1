@@ -1,0 +1,77 @@
+[
+ {
+  "file": "assets/app/gallery.js",
+  "find": "export function initGallery() {\n",
+  "replace": "/** Dominanty místa: ilustrační fotky z Wikimedia Commons, vždy s autorem a licencí. */\nexport function landmarks(list, title, heading = \"Dominanty\") {\n  const items = (list || []).filter((l) => l?.photo?.src);\n  if (!items.length) return \"\";\n  return `<h4>${esc(heading)}</h4><div class=\"landmarks\" data-album=\"${esc(title)}\">${items.map(({ name, photo: p }) => `<figure>\n    <a class=\"lm-pic\" href=\"${esc(p.src)}\" aria-label=\"Zvětšit · ${esc(name)}\" data-caption=\"${esc(`${name} · foto: ${p.author}, ${p.license}`)}\"><img loading=\"lazy\" decoding=\"async\" src=\"${esc(p.thumb || p.src)}\" alt=\"${esc(name)}\"></a>\n    <figcaption><b>${esc(name)}</b><small>Foto: ${esc(p.author)}, <a href=\"${esc(p.page)}\" target=\"_blank\" rel=\"noopener\">${esc(p.license)}</a></small></figcaption></figure>`).join(\"\")}</div>`;\n}\n\n/** Fotka do výpisu: přednost má vlastní, jinak dominanta místa. */\nexport function placeShots(p) {\n  return p.photos?.length ? p.photos : (p.landmarks || []).map((l) => l.photo);\n}\n\n/** Videa: YouTube se načte až po kliknutí, do té doby je vidět jen náhled z vlastních fotek. */\nexport function videos(list, photos) {\n  const items = [...new Map((list || []).map((v) => [v.yt || v.mp4, v])).values()];\n  if (!items.length) return \"\";\n  const shots = photoList(photos);\n  return `<h4>${items.length > 1 ? \"Videa\" : \"Video\"}</h4><div class=\"videos\">${items.map((v, i) => {\n    const poster = shots.length ? shots[i % shots.length] : null;\n    const href = v.yt ? `https://www.youtube.com/${v.tall ? \"shorts/\" : \"watch?v=\"}${v.yt}` : v.mp4;\n    return `<a class=\"video${v.tall ? \" tall\" : \"\"}\" href=\"${esc(href)}\" target=\"_blank\" rel=\"noopener\" data-video=\"${esc(v.yt || \"\")}\" data-title=\"${esc(v.title)}\">\n      ${poster ? `<img loading=\"lazy\" decoding=\"async\" src=\"${esc(poster.thumb || poster.src)}\" alt=\"\">` : \"\"}<span class=\"video-play\">${icon(\"play\")}</span><b>${esc(v.title)}</b></a>`;\n  }).join(\"\")}</div>`;\n}\n\nfunction playVideo(e) {\n  const a = e.target.closest(\"a.video\");\n  if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;\n  e.preventDefault();\n  const el = document.createElement(a.dataset.video ? \"iframe\" : \"video\");\n  if (a.dataset.video) {\n    el.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(a.dataset.video)}?autoplay=1&playsinline=1&rel=0`;\n    el.allow = \"autoplay; encrypted-media; picture-in-picture; fullscreen\";\n    el.allowFullscreen = true;\n    el.referrerPolicy = \"strict-origin-when-cross-origin\";\n  } else Object.assign(el, { src: a.href, controls: true, autoplay: true, playsInline: true });\n  el.title = a.dataset.title;\n  el.className = a.className;\n  a.replaceWith(el);\n  el.focus();\n}\n\nexport function initGallery() {\n  document.addEventListener(\"click\", playVideo);\n"
+ },
+ {
+  "file": "assets/app/gallery.js",
+  "find": "    const link = e.target.closest(\".gallery a\");\n",
+  "replace": "    const link = e.target.closest(\".gallery a, a.lm-pic\");\n"
+ },
+ {
+  "file": "assets/app/gallery.js",
+  "find": "    const group = link.closest(\".gallery\");\n    title.textContent = group.dataset.album;\n    links = [...group.querySelectorAll(\"a\")];\n",
+  "replace": "    const group = link.closest(\".gallery, .landmarks\");\n    title.textContent = group.dataset.album;\n    links = [...group.querySelectorAll(link.matches(\".lm-pic\") ? \"a.lm-pic\" : \"a\")];\n"
+ },
+ {
+  "file": "assets/app/cards.js",
+  "find": "import { gallery, tripGallery } from \"./gallery.js\";",
+  "replace": "import { gallery, tripGallery, landmarks, videos } from \"./gallery.js\";"
+ },
+ {
+  "file": "assets/app/cards.js",
+  "find": "      ${gallery(a.photos, a.name) || tripGallery([a.trip], a.country)}\n",
+  "replace": "      ${gallery(a.photos, a.name) || tripGallery([a.trip], a.country)}\n      ${videos(a.videos, a.photos)}\n"
+ },
+ {
+  "file": "assets/app/cards.js",
+  "find": "      ${gallery(p.ascents.flatMap(a => a.photos || []), p.name) || tripGallery(p.ascents.map(a => a.trip), p.country)}\n",
+  "replace": "      ${gallery(p.ascents.flatMap(a => a.photos || []), p.name) || tripGallery(p.ascents.map(a => a.trip), p.country)}\n      ${videos(p.ascents.flatMap((a) => a.videos || []), p.ascents.flatMap((a) => a.photos || []))}\n"
+ },
+ {
+  "file": "assets/app/cards.js",
+  "find": "      ${gallery(p.photos, p.name)}\n",
+  "replace": "      ${gallery(p.photos, p.name)}\n      ${videos(p.videos, [...(p.photos || []), ...(p.landmarks || []).map((l) => l.photo)])}\n      ${landmarks(p.landmarks, p.name, [\"city\", \"town\"].includes(p.type) && p.landmarks?.some((l) => l.name !== p.name) ? \"Dominanty\" : \"Jak to tam vypadá\")}\n"
+ },
+ {
+  "file": "assets/app/cards.js",
+  "find": "      ${gallery(list.flatMap(a => a.photos || []), f.name) || tripGallery(list.map(a => a.trip), f.country)}\n",
+  "replace": "      ${gallery(list.flatMap(a => a.photos || []), f.name) || tripGallery(list.map(a => a.trip), f.country)}\n      ${videos(list.flatMap((a) => a.videos || []), list.flatMap((a) => a.photos || []))}\n"
+ },
+ {
+  "file": "assets/app/ui.js",
+  "find": "import { photoList, preview } from \"./gallery.js\";",
+  "replace": "import { photoList, preview, placeShots } from \"./gallery.js\";"
+ },
+ {
+  "file": "assets/app/ui.js",
+  "find": "${preview(p.photos, icon(t.icon))}</span>\n    <span class=\"r-t\"><b>${esc(p.name)}</b><span>${bits.join(\"\")}</span></span>\n    <span class=\"r-v\">${p.trips.length",
+  "replace": "${preview(placeShots(p), icon(t.icon))}</span>\n    <span class=\"r-t\"><b>${esc(p.name)}</b><span>${bits.join(\"\")}</span></span>\n    <span class=\"r-v\">${p.trips.length"
+ },
+ {
+  "file": "assets/app/pages/places.js",
+  "find": "import { preview } from \"../gallery.js\";",
+  "replace": "import { preview, placeShots } from \"../gallery.js\";"
+ },
+ {
+  "file": "assets/app/pages/places.js",
+  "find": "        ${preview(p.photos)}\n        <span class=\"meta\">${flag(p.country)}",
+  "replace": "        ${preview(placeShots(p))}\n        <span class=\"meta\">${flag(p.country)}"
+ },
+ {
+  "file": "assets/app/pages/trip.js",
+  "find": "import { gallery } from \"../gallery.js\";",
+  "replace": "import { gallery, videos } from \"../gallery.js\";"
+ },
+ {
+  "file": "assets/app/pages/trip.js",
+  "find": "    ${gallery(t.photos, t.title)}\n",
+  "replace": "    ${gallery(t.photos, t.title)}\n    ${videos([...t.ascentList.flatMap((a) => a.videos || [])], [...t.ascentList.flatMap((a) => a.photos || []), ...(t.photos || [])])}\n"
+ },
+ {
+  "file": "assets/css/app.css",
+  "find": ".trip-album{margin-top:22px;",
+  "replace": ".videos{display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px;margin:0 0 22px}\n.video{position:relative;display:grid;align-content:end;width:min(100%,416px);aspect-ratio:16/9;overflow:hidden;border:0;border-radius:var(--r-2);background:var(--surface-2);color:#fff;text-decoration:none}\n.video.tall{width:132px;aspect-ratio:9/16}\n.video:is(iframe,video){width:100%}\n.video.tall:is(iframe,video){width:min(100%,320px)}\n.video:is(:hover,:focus-visible){color:#fff;outline:2px solid var(--accent);outline-offset:1px}\n.video img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}\n.video b{position:relative;padding:40px 10px 10px;font-size:.84rem;line-height:1.35;background:linear-gradient(transparent,#070b0ee6 55%)}\n.video-play{position:absolute;inset:0;margin:auto;display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:#070b0ecc;z-index:1}\n.video-play svg{width:24px;height:24px;fill:currentColor}\n.landmarks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px;margin:0 0 22px}\n.landmarks figure{margin:0;min-width:0}\n.lm-pic{display:block;border-radius:var(--r-2);background:var(--surface-2);cursor:zoom-in}\n.lm-pic img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:inherit}\n.landmarks figure:only-child .lm-pic img{aspect-ratio:2/1}\n.lm-pic:is(:hover,:focus-visible){outline:2px solid var(--accent);outline-offset:1px}\n.landmarks figcaption{padding-top:7px;line-height:1.35}\n.landmarks b{display:block;font-size:.95rem}\n.landmarks small{color:var(--text-3);font-size:.78rem;overflow-wrap:anywhere}\n.trip-album{margin-top:22px;"
+ }
+]

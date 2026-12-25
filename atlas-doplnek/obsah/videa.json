@@ -1,0 +1,26 @@
+{
+  "ascents": {
+    "drachenwand": [{ "yt": "L6xRgG6u9uY", "title": "Ferrata Drachenwand", "tall": true }],
+    "kazbek": [
+      { "yt": "Ew-mnWRkEug", "title": "Kazbek 5 047 m | Pět minut na Kavkaze bez komentáře" },
+      { "yt": "12up3xjRMes", "title": "Kazbek za 40 sekund", "tall": true },
+      { "yt": "mHa5pAH0dU4", "title": "Byl jsem tam. Kazbek", "tall": true }
+    ],
+    "velika-baba": [{ "yt": "NOX66ru8ggM", "title": "Nahoru, nebo dolů? | Velika Baba po hřebeni s Helenkou" }],
+    "sauleck": [{ "yt": "kjfBk6qOe1I", "title": "Säuleck 3 086 m | Na vrcholu až napotřetí" }],
+    "priel-klettersteig": [{ "yt": "8w1zapJ9Ej8", "title": "Ferrata Priel, nejdelší ferrata v Rakousku" }],
+    "intersport-klettersteig": [{ "yt": "aimnXzaLFCs", "title": "Ferrata Intersport", "tall": true }],
+    "watzmann-hreben": [{ "yt": "oIeG4BcG1e4", "title": "Watzmann 2 713 m | Proč jsem šel tenhle hřeben dvakrát", "tall": true }],
+    "gerlachovsky-stit": [{ "yt": "dtn1ttD94fY", "title": "Gerlach", "tall": true }],
+    "zugspitze": [{ "yt": "zQD1RjVHRo0", "title": "Krásný a dlouhý výstup na Zugspitze", "tall": true }],
+    "aneto": [{ "yt": "xvPHlkbrsVw", "title": "Paso de Mahoma", "tall": true }],
+    "moldoveanu": [{ "mp4": "https://michaldokoupil.cz/media/videa/moldoveanu.mp4", "title": "Moldoveanu s Hausim", "tall": true }],
+    "grauspitz": [{ "mp4": "https://michaldokoupil.cz/media/videa/grauspitz.mp4", "title": "Grauspitz", "tall": true }],
+    "zla-kolata": [{ "mp4": "https://michaldokoupil.cz/media/videa/zla-kolata.mp4", "title": "Zla Kolata", "tall": true }]
+  },
+  "places": {
+    "paris": [{ "yt": "8ZgPy7HL-k8", "title": "Workout Paris" }],
+    "liege": [{ "yt": "gT2cBhMNN_U", "title": "Workout Lutych" }],
+    "salzburg": [{ "yt": "Bol7gHzixHE", "title": "Amadeus rada ze Solnohradu", "tall": true }]
+  }
+}
