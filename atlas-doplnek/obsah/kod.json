@@ -128,5 +128,20 @@
   "file": "assets/app/main.js",
   "find": "  weather: () => import(\"./pages/weather.js\"),",
   "replace": "  weather: () => import(\"./pages/weather.js\"),\n  articles: () => import(\"./pages/articles.js\"),"
+ },
+ {
+  "file": "assets/css/app.css",
+  "find": "/* ───────── Patička ───────── */",
+  "replace": "/* ───────── v4: Rok v kostce ───────── */\n#y-years{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}\n.yearbox{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start}\n.yearcard{display:grid;gap:12px;justify-items:start}\n.yearcard canvas{display:block;width:100%;height:auto;border-radius:var(--r-3);border:1px solid var(--line-soft);background:var(--surface)}\n.yearside .kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}\n.yearside h4{margin:26px 0 10px}\n.yearshots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:8px}\n.yearshots button{padding:0;border:2px solid transparent;border-radius:10px;overflow:hidden;background:var(--surface-2);cursor:pointer;aspect-ratio:1;line-height:0}\n.yearshots img{width:100%;height:100%;object-fit:cover}\n.yearshots [aria-pressed=\"true\"]{border-color:var(--accent)}\n.yearshots button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}\n@media (max-width:760px){\n  .yearbox{grid-template-columns:1fr}\n  .yearcard{justify-items:center;width:min(100%,340px);margin-inline:auto}\n  .yearside .kpis{grid-template-columns:1fr 1fr}\n}\n\n/* ───────── Patička ───────── */"
+ },
+ {
+  "file": "assets/app/routes.js",
+  "find": "  { path: \"/pocasi/\", page: \"weather\",",
+  "replace": "  { path: \"/rok/\", page: \"year\", section: \"atlas\", nav: \"year\", title: \"Rok v kostce\", desc: \"Roční rekapitulace cest a hor s obrázkem ke sdílení.\" },\n  { path: \"/pocasi/\", page: \"weather\","
+ },
+ {
+  "file": "assets/app/main.js",
+  "find": "  inventory: () => import(\"./pages/inventory.js\"),",
+  "replace": "  inventory: () => import(\"./pages/inventory.js\"),\n  year: () => import(\"./pages/year.js\"),"
  }
 ]

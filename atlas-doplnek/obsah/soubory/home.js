@@ -57,7 +57,7 @@ export async function render(ctx) {
 
     <section class="wrap sec">
       <div class="grid g2">
-        <div class="panel">${secHead("Cesty rok po roku", { sub: "Klikni na rok pro výpis cest." })}${cols(years, { href: (y) => `/cesty/?rok=${y}` })}</div>
+        <div class="panel">${secHead("Cesty rok po roku", { sub: "Klikni na rok pro výpis cest.", more: { href: "/rok/", label: "Rok v kostce" } })}${cols(years, { href: (y) => `/cesty/?rok=${y}` })}</div>
         <div class="panel crown">${secHead("Koruna zemí", { sub: "Nejvyšší body zemí, které jsem navštívil.", more: { href: "/hory/statistiky/#koruna", label: "Co zbývá" } })}
           <div class="crown-n"><b>${num(crown.length)}</b><span>z ${num(db.visitedCountries.length)} zemí</span></div>
           <div class="crown-bar" role="img" aria-label="${num(crown.length)} z ${num(db.visitedCountries.length)}"><i style="width:${Math.round((crown.length / db.visitedCountries.length) * 100)}%"></i></div>

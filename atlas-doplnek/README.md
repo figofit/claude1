@@ -8,6 +8,8 @@ Co přidává do živého Atlasu cest:
 - **Úvodka.** Dvě tlačítka místo čtyř, „Dnes před lety“, Koruna zemí, kratší stránka na mobilu.
 - **Mobil.** Filtry se schovají pod jedno tlačítko, menu je dole jako panel.
 - **Koruna zemí** ve Statistikách hor: nejvyšší body navštívených zemí a co zbývá (ověřeno na Wikidatech).
+- **Rok v kostce** (`/rok/`): souhrn každého roku od 2017 a obrázek ke sdílení (příběh 9:16 nebo
+  příspěvek 4:5) s vlastní fotkou na pozadí. Počítá jen z toho, co v atlasu je.
 - **Články** (`/clanky/`): 29 článků z blogu s náhledy a seznam výstupů, které článek ještě nemají.
 - **Videa** k výstupům a městům (YouTube kanál Michal Dokoupil | ITFIT a videa z blogu).
 - **Dominanty** měst a fotky míst z Wikimedia Commons, vždy s autorem a licencí.
@@ -31,9 +33,12 @@ Data skript jen doplňuje, tvoje fotky, popisky ani texty nemění. Kód upraví
 když odpovídá živé verzi: kdyby se zdroj lišil, skončí chybou a nezapíše nic.
 Opakované spuštění už nic nezmění.
 
-Soubory `assets/app/shell.js` a `assets/app/pages/home.js` se vymění celé, nová je
-`assets/app/pages/articles.js`. Stránka `/clanky/` je přidaná do `assets/app/routes.js`;
-kdyby ji sestavení nevytvořilo, otevře se přes stránku 404, která appku načte taky.
+Soubory `assets/app/shell.js` a `assets/app/pages/home.js` se vymění celé, nové jsou
+`assets/app/pages/articles.js` a `assets/app/pages/year.js`. Stránky `/clanky/` a `/rok/` jsou
+přidané do `assets/app/routes.js`; kdyby je sestavení nevytvořilo, otevřou se přes stránku 404,
+která appku načte taky.
+
+Doplněk jde spustit i na atlas, kde už je některá starší verze doplňku: přidá jen to, co chybí.
 
 Z úvodky zmizely seznamy „Naposledy doplněná místa“ a „Naposledy doplněné vrcholy“.
 

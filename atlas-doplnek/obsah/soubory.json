@@ -3,19 +3,26 @@
   "file": "assets/app/shell.js",
   "src": "soubory/shell.js",
   "old": [
-   "91d6398e95d3dbc05fa09ac2c402e0784daa3d8f"
+   "91d6398e95d3dbc05fa09ac2c402e0784daa3d8f",
+   "f1edbebb91807c222de521aa99f1b8249e7b5b54"
   ]
  },
  {
   "file": "assets/app/pages/home.js",
   "src": "soubory/home.js",
   "old": [
-   "fb5df80f33348ad14b46c807cdeb0bcbc5e8c9c0"
+   "fb5df80f33348ad14b46c807cdeb0bcbc5e8c9c0",
+   "7175029b9d8a0c1a1c5af9bbd7ed3c278e4fc85c"
   ]
  },
  {
   "file": "assets/app/pages/articles.js",
   "src": "soubory/articles.js",
+  "old": []
+ },
+ {
+  "file": "assets/app/pages/year.js",
+  "src": "soubory/year.js",
   "old": []
  }
 ]

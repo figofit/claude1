@@ -72,6 +72,7 @@ export function hydrateShell(db) {
       ${link("/hrady/", "castle", "Hrady a zámky", db.castles.length)}
       ${link("/cesko/", "flag", "Česko")}
       ${link("/lide/", "users", "Lidé", db.people.length)}
+      ${link("/rok/", "calendar", "Rok v kostce")}
       ${link("/clanky/", "book", "Články", db.blog.length)}
       ${link("/statistiky/", "chart", "Statistiky")}
       ${link("/pocasi/", "weather", "Počasí")}
