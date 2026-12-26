@@ -29,7 +29,8 @@ opravdu stáhly. Když nějaká selže, spusť skript znovu a doplní se jen chy
 
 Pak atlas sestav a nasaď jako obvykle (`node tools/build.mjs`).
 
-Data skript jen doplňuje, tvoje fotky, popisky ani texty nemění. Kód upraví jen tehdy,
+Data skript jen doplňuje, tvoje fotky, popisky ani texty nemění. Jediná oprava: rok první
+návštěvy u Česka (2018 → 2017) a Slovinska (2020 → 2018), podle tvých nejstarších cest. Kód upraví jen tehdy,
 když odpovídá živé verzi: kdyby se zdroj lišil, skončí chybou a nezapíše nic.
 Opakované spuštění už nic nezmění.
 

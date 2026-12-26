@@ -88,6 +88,11 @@ patchData("data/places.json", "places", { videos: videos.places });
     if (!c) missing.push(`countries/${code}`);
     else if (!c.highestPoint) { c.highestPoint = hp; n++; }
   }
+  // Rok první návštěvy: oprava jen tam, kde je v datech ještě původní (pozdější) rok.
+  for (const [code, fix] of Object.entries(json("opravy.json"))) {
+    const c = d.countries.find((x) => x.code === code);
+    if (c && c.firstYear === fix.was && (c.years || []).includes(fix.firstYear)) { c.firstYear = fix.firstYear; n++; }
+  }
   if (n) {
     added += n;
     pending.set(f, JSON.stringify(d, null, raw.match(/^[{[]\r?\n([ \t]+)/)?.[1]) + (raw.endsWith("\n") ? "\n" : ""));
