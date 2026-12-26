@@ -1,0 +1,199 @@
+{
+ "HU": {
+  "name": "Kékes",
+  "elevation_m": 1014,
+  "coordinates": {
+   "lat": 47.8722,
+   "lng": 20.0128
+  },
+  "wikidata": "Q747618"
+ },
+ "DK": {
+  "name": "Møllehøj",
+  "elevation_m": 171,
+  "coordinates": {
+   "lat": 55.9775,
+   "lng": 9.8263
+  },
+  "wikidata": "Q689106"
+ },
+ "SE": {
+  "name": "Kebnekaise",
+  "elevation_m": 2097,
+  "coordinates": {
+   "lat": 67.8833,
+   "lng": 18.55
+  },
+  "wikidata": "Q214011"
+ },
+ "BE": {
+  "name": "Signal de Botrange",
+  "elevation_m": 694,
+  "coordinates": {
+   "lat": 50.5017,
+   "lng": 6.0931
+  },
+  "wikidata": "Q322824"
+ },
+ "NL": {
+  "name": "Vaalserberg",
+  "elevation_m": 322,
+  "coordinates": {
+   "lat": 50.7547,
+   "lng": 6.0208
+  },
+  "wikidata": "Q159860",
+  "note": "V Evropě. Celé království má nejvýš Mount Scenery (887 m) v Karibiku."
+ },
+ "GB": {
+  "name": "Ben Nevis",
+  "elevation_m": 1345,
+  "coordinates": {
+   "lat": 56.7969,
+   "lng": -5.0037
+  },
+  "wikidata": "Q104674",
+  "bucketId": "ben-nevis"
+ },
+ "IT": {
+  "name": "Mont Blanc",
+  "elevation_m": 4806,
+  "coordinates": {
+   "lat": 45.8328,
+   "lng": 6.865
+  },
+  "wikidata": "Q583",
+  "note": "Na hranici s Francií, průběh hranice na vrcholu je sporný."
+ },
+ "PT": {
+  "name": "Ponta do Pico",
+  "elevation_m": 2351,
+  "coordinates": {
+   "lat": 38.4686,
+   "lng": -28.3992
+  },
+  "wikidata": "Q928681",
+  "note": "Na Azorách.",
+  "bucketId": "ponta-do-pico"
+ },
+ "RS": {
+  "name": "Midžor",
+  "elevation_m": 2169,
+  "coordinates": {
+   "lat": 43.3939,
+   "lng": 22.6819
+  },
+  "wikidata": "Q962856",
+  "note": "Bez Kosova, které má atlas jako samostatnou zemi."
+ },
+ "BA": {
+  "name": "Maglić",
+  "elevation_m": 2386,
+  "coordinates": {
+   "lat": 43.2811,
+   "lng": 18.7331
+  },
+  "wikidata": "Q837723",
+  "bucketId": "maglic-2-pokus"
+ },
+ "FR": {
+  "name": "Mont Blanc",
+  "elevation_m": 4806,
+  "coordinates": {
+   "lat": 45.8328,
+   "lng": 6.865
+  },
+  "wikidata": "Q583"
+ },
+ "LU": {
+  "name": "Kneiff",
+  "elevation_m": 560,
+  "coordinates": {
+   "lat": 50.1573,
+   "lng": 6.0369
+  },
+  "wikidata": "Q24457"
+ },
+ "UA": {
+  "name": "Hoverla",
+  "elevation_m": 2061,
+  "coordinates": {
+   "lat": 48.1603,
+   "lng": 24.5
+  },
+  "wikidata": "Q627508"
+ },
+ "MD": {
+  "name": "Dealul Bălănești",
+  "elevation_m": 430,
+  "coordinates": {
+   "lat": 47.2177,
+   "lng": 28.0917
+  },
+  "wikidata": "Q47940"
+ },
+ "IL": {
+  "name": "Har Meron",
+  "elevation_m": 1208,
+  "coordinates": {
+   "lat": 32.9975,
+   "lng": 35.4122
+  },
+  "wikidata": "Q540520",
+  "note": "V mezinárodně uznaných hranicích."
+ },
+ "LV": {
+  "name": "Gaiziņkalns",
+  "elevation_m": 312,
+  "coordinates": {
+   "lat": 56.87,
+   "lng": 25.9594
+  },
+  "wikidata": "Q1122342"
+ },
+ "LT": {
+  "name": "Aukštojas",
+  "elevation_m": 294,
+  "coordinates": {
+   "lat": 54.5294,
+   "lng": 25.6344
+  },
+  "wikidata": "Q771431"
+ },
+ "JO": {
+  "name": "Džabal Umm ad-Dámí",
+  "elevation_m": 1854,
+  "coordinates": {
+   "lat": 29.3083,
+   "lng": 35.4292
+  },
+  "wikidata": "Q1261902"
+ },
+ "GE": {
+  "name": "Šchara",
+  "elevation_m": 5193,
+  "coordinates": {
+   "lat": 42.9994,
+   "lng": 43.1117
+  },
+  "wikidata": "Q217457"
+ },
+ "OM": {
+  "name": "Džabal Šams",
+  "elevation_m": 3018,
+  "coordinates": {
+   "lat": 23.2374,
+   "lng": 57.2638
+  },
+  "wikidata": "Q1261915"
+ },
+ "HR": {
+  "name": "Sinjal (Dinara)",
+  "elevation_m": 1831,
+  "coordinates": {
+   "lat": 44.0625,
+   "lng": 16.3829
+  },
+  "wikidata": "Q3183447"
+ }
+}

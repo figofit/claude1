@@ -1,9 +1,16 @@
 # Doplněk pro atlas.michaldokoupil.cz
 
-Přidává do živého Atlasu cest:
+Co přidává do živého Atlasu cest:
 
-- **videa** k výstupům a městům (YouTube kanál Michal Dokoupil | ITFIT a videa z blogu)
-- **dominanty** měst a fotky míst z Wikimedia Commons, vždy s autorem a licencí
+- **Jedna navigace.** Místo přepínače Atlas/Hory, podmenu a „Procházet“ je nahoře šest položek
+  (Přehled, Mapa, Cesty, Hory, Místa, Země) a zbytek pod „Více“. Hory mají vlastní řádek jen uvnitř.
+  „Na kole“ zůstává jako filtr v Cestách.
+- **Úvodka.** Dvě tlačítka místo čtyř, „Dnes před lety“, Koruna zemí, kratší stránka na mobilu.
+- **Mobil.** Filtry se schovají pod jedno tlačítko, menu je dole jako panel.
+- **Koruna zemí** ve Statistikách hor: nejvyšší body navštívených zemí a co zbývá (ověřeno na Wikidatech).
+- **Články** (`/clanky/`): 29 článků z blogu s náhledy a seznam výstupů, které článek ještě nemají.
+- **Videa** k výstupům a městům (YouTube kanál Michal Dokoupil | ITFIT a videa z blogu).
+- **Dominanty** měst a fotky míst z Wikimedia Commons, vždy s autorem a licencí.
 
 ## Použití
 
@@ -20,10 +27,17 @@ opravdu stáhly. Když nějaká selže, spusť skript znovu a doplní se jen chy
 
 Pak atlas sestav a nasaď jako obvykle (`node tools/build.mjs`).
 
-Skript jen přidává. Tvoje fotky, popisky ani texty nemění a opakované spuštění
-už nic nezmění. Kdyby se zdroj od živé verze lišil, skončí chybou a nezapíše nic.
+Data skript jen doplňuje, tvoje fotky, popisky ani texty nemění. Kód upraví jen tehdy,
+když odpovídá živé verzi: kdyby se zdroj lišil, skončí chybou a nezapíše nic.
+Opakované spuštění už nic nezmění.
 
-## Jak přidat další video nebo dominantu
+Soubory `assets/app/shell.js` a `assets/app/pages/home.js` se vymění celé, nová je
+`assets/app/pages/articles.js`. Stránka `/clanky/` je přidaná do `assets/app/routes.js`;
+kdyby ji sestavení nevytvořilo, otevře se přes stránku 404, která appku načte taky.
+
+Z úvodky zmizely seznamy „Naposledy doplněná místa“ a „Naposledy doplněné vrcholy“.
+
+## Jak přidat další video, dominantu nebo článek
 
 Video: do záznamu v `data/ascents.json` nebo `data/places.json` přidej
 
@@ -35,3 +49,6 @@ Video: do záznamu v `data/ascents.json` nebo `data/places.json` přidej
 
 Dominanta: do místa v `data/places.json` přidej `landmarks` ve stejném tvaru,
 jaký je v `obsah/dominanty.json`.
+
+Článek: přidej ho do `data/blog.json` (`slug`, `title`, `url`, `published`, `excerpt`) a jeho
+adresu dej do `blogUrl` u cesty nebo do `sourceUrl` u výstupu. Stránka Články si je spáruje sama.

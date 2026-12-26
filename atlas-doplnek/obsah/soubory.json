@@ -1,0 +1,21 @@
+[
+ {
+  "file": "assets/app/shell.js",
+  "src": "soubory/shell.js",
+  "old": [
+   "91d6398e95d3dbc05fa09ac2c402e0784daa3d8f"
+  ]
+ },
+ {
+  "file": "assets/app/pages/home.js",
+  "src": "soubory/home.js",
+  "old": [
+   "fb5df80f33348ad14b46c807cdeb0bcbc5e8c9c0"
+  ]
+ },
+ {
+  "file": "assets/app/pages/articles.js",
+  "src": "soubory/articles.js",
+  "old": []
+ }
+]

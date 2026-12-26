@@ -1,7 +1,8 @@
 #!/usr/bin/env node
-// Doplní do Atlasu cest videa a dominanty míst. Použití: node pouzit.mjs <složka atlasu> [--zkouska]
-// Nic nemaže ani nepřepisuje celé soubory, jen přidává. Druhé spuštění už nic nezmění.
+// Doplní do Atlasu cest videa, dominanty míst, novou navigaci a úvodku. Použití: node pouzit.mjs <složka atlasu> [--zkouska]
+// Data jen doplňuje. Kód upraví jen tehdy, když odpovídá živé verzi. Druhé spuštění už nic nezmění.
 import fs from "node:fs";
+import crypto from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -39,6 +40,20 @@ for (const { file: f, find: a, replace: b } of json("kod.json")) {
   pending.set(f, t.replace(from, () => to));
 }
 
+// 1b) Celé soubory (navigace, úvodka): vymění se jen soubor, který je stejný jako v živé verzi.
+const sha = (s) => crypto.createHash("sha1").update(s.replace(/\r\n/g, "\n")).digest("hex");
+for (const { file: f, src, old } of json("soubory.json")) {
+  const next = fs.readFileSync(path.join(here, "obsah", src), "utf8");
+  if (!fs.existsSync(file(f))) {
+    pending.set(f, next);
+    continue;
+  }
+  const now = read(f);
+  if (sha(now) === sha(next)) continue;
+  if (!old.includes(sha(now))) fail(`Soubor ${f} se od živé verze liší, nevyměnil jsem ho.\nNic jsem nezměnil.`);
+  pending.set(f, now.includes("\r\n") ? next.replace(/\n/g, "\r\n") : next);
+}
+
 // 2) Data: přidá se jen pole, které tam ještě není.
 const missing = [];
 let added = 0;
@@ -61,6 +76,40 @@ function patchData(f, key, byField) {
 const videos = json("videa.json");
 patchData("data/ascents.json", "records", { videos: videos.ascents });
 patchData("data/places.json", "places", { videos: videos.places });
+
+// 2b) Koruna zemí: nejvyšší bod země tam, kde ještě není vylezený ani zapsaný.
+{
+  const f = "data/countries.json";
+  const raw = read(f);
+  const d = JSON.parse(raw);
+  let n = 0;
+  for (const [code, hp] of Object.entries(json("koruna.json"))) {
+    const c = d.countries.find((x) => x.code === code);
+    if (!c) missing.push(`countries/${code}`);
+    else if (!c.highestPoint) { c.highestPoint = hp; n++; }
+  }
+  if (n) {
+    added += n;
+    pending.set(f, JSON.stringify(d, null, raw.match(/^[{[]\r?\n([ \t]+)/)?.[1]) + (raw.endsWith("\n") ? "\n" : ""));
+  }
+}
+
+// 2c) Články: datum vydání a perex z blogu.
+{
+  const f = "data/blog.json";
+  const raw = read(f);
+  const d = JSON.parse(raw);
+  let n = 0;
+  for (const [slug, extra] of Object.entries(json("clanky.json"))) {
+    const p = d.posts.find((x) => x.slug === slug);
+    if (!p) { missing.push(`blog/${slug}`); continue; }
+    for (const [k, v] of Object.entries(extra)) if (v && !p[k]) { p[k] = v; n++; }
+  }
+  if (n) {
+    added += n;
+    pending.set(f, JSON.stringify(d, null, raw.match(/^[{[]\r?\n([ \t]+)/)?.[1]) + (raw.endsWith("\n") ? "\n" : ""));
+  }
+}
 
 // 3) Dominanty: fotky se stáhnou z Wikimedia Commons, do dat jde jen to, co se opravdu stáhlo.
 const dir = file("assets/photos/dominanty");
